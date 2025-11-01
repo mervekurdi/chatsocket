@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ChatClientGUI.MainWindow"
+        Width="680" Height="480"
+        Title="Chat Client">
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="10">
+
+    <!-- Connection row -->
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <TextBox Name="ServerIP" Width="200" Watermark="Server IP (127.0.0.1)" />
+      <TextBox Name="ServerPort" Width="90" Watermark="Port (5050)" />
+      <TextBox Name="NickBox" Width="150" Watermark="Nickname (optional)"/>
+      <Button  Name="ConnectBtn" Content="Connect" Width="110"/>
+    </StackPanel>
+
+    <!-- Label -->
+    <TextBlock Grid.Row="1" Text="Chat:" Margin="0,10,0,4"/>
+
+    <!-- Chat log -->
+    <ScrollViewer Grid.Row="2" Name="ChatScroll">
+      <TextBlock Name="ChatBox" TextWrapping="Wrap"/>
+    </ScrollViewer>
+
+    <!-- Send row -->
+    <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8">
+      <TextBox Name="MessageBox" Watermark="Type a message..." Width="520"/>
+      <Button  Name="SendBtn" Content="Send" Width="110"/>
+    </StackPanel>
+
+  </Grid>
+</Window>
